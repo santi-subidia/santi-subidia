@@ -1,52 +1,32 @@
 /** @type {import('tailwindcss').Config} */
+// Los colores se definen como variables CSS (canales RGB) en src/styles/index.css,
+// así el modo oscuro solo cambia las variables y las clases quedan iguales.
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './src/**/*.ts'],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        background: '#0b0d13',
-        foreground: '#f8fafc',
-        surface: {
-          DEFAULT: '#121620',
-          hover: '#181d2a',
-          border: '#262e40',
-          card: '#151a26',
-          elevated: '#1c2333',
-        },
-        primary: {
-          DEFAULT: '#6366f1',
-          light: '#818cf8',
-          dark: '#4f46e5',
-        },
-        secondary: {
-          DEFAULT: '#06b6d4',
-          light: '#22d3ee',
-          dark: '#0891b2',
-        },
-        signal: {
-          emerald: '#10b981',
-          amber: '#f59e0b',
-          rose: '#f43f5e',
-        }
+        paper: { DEFAULT: v('paper'), raised: v('paper-raised') },
+        ink: { DEFAULT: v('ink'), muted: v('ink-muted'), faint: v('ink-faint') },
+        sun: v('sun'),
+        coral: v('coral'),
+        rule: v('rule'),
+        signal: v('signal'),
+        // Tinta fija para texto sobre amarillo: no cambia con el tema.
+        navy: '#1d2b4f',
       },
       fontFamily: {
-        display: ['Syne', 'system-ui', 'sans-serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        display: ['"Zilla Slab"', 'Rockwell', 'Georgia', 'serif'],
+        sans: ['"Schibsted Grotesk"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
-      borderRadius: {
-        'xl': '12px',
-        '2xl': '16px',
-        '3xl': '24px',
+      maxWidth: {
+        page: '74rem',
       },
-      animation: {
-        'pulse-subtle': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'spin-slow': 'spin 12s linear infinite',
-      }
     },
   },
   plugins: [],
-}
+};

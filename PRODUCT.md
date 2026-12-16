@@ -7,7 +7,7 @@
 web
 
 ## Stack
-Next.js + React + Tailwind CSS
+Vite + TypeScript + Tailwind CSS. El HTML se genera en tiempo de build desde `src/data/portfolioData.ts` (ver `src/render/`); el JS del cliente solo agrega interacciones.
 
 ## Users
 Recruiters, engineering managers, potential clients, collaborators, and peer developers evaluating Santi Subidia's technical expertise, project quality, and professional background.
@@ -25,7 +25,7 @@ Evaluated primarily on desktop and mobile web. Visitors typically spend 30 secon
 - Highly responsive across mobile, tablet, and desktop viewports.
 - Featured project showcases with descriptions, tech stacks, links (GitHub/live URLs), and key achievements.
 - Professional experience timeline, biography, and core competencies.
-- Accessible, performant, and clean Next.js + Tailwind architecture.
+- Accessible, performant, static-first Vite + Tailwind architecture (content ships in the HTML).
 - Contact / social reach-out links (GitHub, LinkedIn, Email).
 
 ## Brand Commitments

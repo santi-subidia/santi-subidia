@@ -3,6 +3,8 @@ export interface Project {
   title: string;
   tagline: string;
   category: "Full-Stack" | "Backend & APIs" | "Mobile Android" | "Sistemas & Desktop";
+  /** Origen del proyecto: se muestra como etiqueta junto a la categoría. */
+  context?: "Cliente" | "Educativo" | "Personal";
   description: string;
   architecture: string[];
   metrics: string[];
@@ -42,7 +44,7 @@ export const PORTFOLIO_DATA = {
     name: "Santiago Subidia",
     role: "Desarrollador de Software",
     subRole: "Full-Stack & Mobile Developer",
-    shortBio: "Especializado en la construcción de arquitecturas backend robustas (.NET, Node.js), aplicaciones móviles nativas de alto rendimiento (Android) e interfaces web reactivas con GSAP, TypeScript y Next.js. Estudiante del último año de la Tecnicatura Universitaria en Desarrollo de Software (ULP).",
+    shortBio: "Desarrollador full-stack y mobile. Backends en .NET y Node, apps Android nativas y web con TypeScript. Último año de la Tecnicatura en Desarrollo de Software (ULP).",
     location: "San Luis, Argentina (UTC-3)",
     status: {
       text: "Disponible para oportunidades laborales & proyectos",
@@ -106,6 +108,7 @@ buscar_informacion_clinica: tool({
       title: "App Agenda — Barbería",
       tagline: "Sistema a medida de reservación y gestión de turnos con notificaciones en tiempo real",
       category: "Full-Stack",
+      context: "Cliente",
       description: "Desarrollo Full-Stack a medida para dos hermanos barberos. Cuenta con una landing page personalizada para que los clientes reserven turnos (con restricciones horarias y lógicas de negocio específicas solicitadas por los dueños). Incluye una PWA administrativa completa para visualizar métricas, clientes, gestionar la agenda, y personalizar horarios, servicios y perfiles. Destaca por su integración con el calendario y un bot de Telegram que envía notificaciones inmediatas por cada nuevo turno entrante.",
       architecture: [
         "Landing page personalizada para reserva de turnos con reglas de negocio a medida",
@@ -132,6 +135,7 @@ public async Task<Turno> ReservarTurnoAsync(TurnoRequest request) {
       title: "Sistema de Facturación & Control Comercial",
       tagline: "Sistema Desktop 100% instalable y a medida para gestión comercial integral",
       category: "Sistemas & Desktop",
+      context: "Cliente",
       description: "Sistema Desktop a medida desarrollado para un cliente, diseñado para correr íntegramente en su PC local y evitar costos de alojamiento. Permite el control exhaustivo de inventario y clientes, emisión de comprobantes y facturas electrónicas C. Empaquetado como aplicación de escritorio con actualizaciones automáticas a través de GitHub Releases. (Nota para probar: requiere certificado digital .pfx / .p12 de ARCA/AFIP en entorno de homologación o producción).",
       architecture: [
         "Backend desarrollado en .NET y Frontend en React, empaquetados como aplicación Desktop con Electron",
@@ -161,6 +165,7 @@ public Factura GenerarFactura(Cliente cliente, List<DetalleVenta> items, decimal
       title: "App Gastronómica (.NET + Android Nativo)",
       tagline: "App nativa en Android con backend .NET y comunicación bidireccional vía SignalR",
       category: "Mobile Android",
+      context: "Educativo",
       description: "Sistema desarrollado con fines educativos para dominar el ecosistema de Android Nativo y la comunicación en tiempo real. Consiste en una aplicación móvil nativa para la gestión gastronómica conectada a un backend en .NET, destacando el uso de WebSockets con SignalR para actualizaciones instantáneas de pedidos y estados.",
       architecture: [
         "Aplicación móvil nativa en Android, profundizando en el aprendizaje del ecosistema completo móvil",
@@ -186,6 +191,7 @@ public async Task<ActionResult<PedidoDto>> CrearPedido([FromBody] RegistrarPedid
       title: "HIS — Hospital Information System",
       tagline: "Sistema hospitalario full stack con gestión avanzada de pacientes e internaciones",
       category: "Full-Stack",
+      context: "Educativo",
       description: "Sistema Full-Stack con fines educativos diseñado para manejar internaciones hospitalarias. Incluye gestión de camas con restricciones de habitación, control evolutivo durante la internación y alta médica detallada (registrando cada procedimiento realizado). Soporta el ingreso de pacientes NN (sin datos iniciales), permitiendo su posterior vinculación a un historial médico nuevo o existente una vez identificados.",
       architecture: [
         "Gestión compleja de internaciones con control de disponibilidad de camas y restricciones por tipo de habitación",
@@ -211,6 +217,7 @@ const internacionSchema = z.object({
       title: "Ecosistema Inmobiliario (.NET API & Android)",
       tagline: "Arquitectura en dos etapas: API backend RESTful y cliente móvil nativo en Android",
       category: "Full-Stack",
+      context: "Educativo",
       description: "Proyecto educativo dividido en dos repositorios con consignas de negocio escalonadas. En la primera etapa se desarrolló una API robusta en .NET con condiciones complejas para inmuebles, propietarios y contratos de locación. En la segunda etapa, el enfoque fue construir una interfaz móvil nativa en Android diseñada para consumir dicha API asíncronamente.",
       architecture: [
         "API en .NET que implementa reglas de negocio complejas para entidades inmobiliarias y contratos",
@@ -234,6 +241,7 @@ public async Task<IEnumerable<Contrato>> ObtenerContratosVigentesAsync() {
       title: "DreamCaps — Showcase Frontend",
       tagline: "Landing page interactiva desarrollada para perfeccionar microinteracciones y UI moderna",
       category: "Full-Stack",
+      context: "Personal",
       description: "Landing page personal creada para elevar el nivel en desarrollo frontend. Implementa un catálogo interactivo de productos con microinteracciones, renderizado ultra rápido y flujo directo de conversión a WhatsApp.",
       architecture: [
         "Desarrollado con Next.js (App Router), TypeScript y Tailwind CSS para máxima performance",
