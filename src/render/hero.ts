@@ -42,8 +42,8 @@ export function renderHero(): string {
           }
         </p>
 
-        <h1 id="hero-title" class="mt-6 font-display text-[clamp(2.5rem,5.6vw,4.6rem)] font-bold leading-[1.02] tracking-[-0.015em] [text-wrap:balance]" data-reveal style="--delay:.08s">
-          Backends en .NET, apps Android nativas y web, <span class="hl">de la base de datos a la interfaz</span>.
+        <h1 id="hero-title" class="mt-6 font-display text-[clamp(2.75rem,6vw,4.25rem)] font-bold leading-[1.02] tracking-[-0.015em] [text-wrap:balance]" data-reveal style="--delay:.08s">
+          Construyo software <span class="hl sm:whitespace-nowrap">de punta a punta</span>.
         </h1>
 
         <p class="mt-6 max-w-[56ch] text-lg leading-relaxed text-ink-muted" data-reveal style="--delay:.16s">${esc(developer.shortBio)}</p>

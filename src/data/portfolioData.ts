@@ -44,7 +44,7 @@ export const PORTFOLIO_DATA = {
     name: "Santiago Subidia",
     role: "Desarrollador de Software",
     subRole: "Full-Stack & Mobile Developer",
-    shortBio: "Especializado en la construcción de arquitecturas backend robustas (.NET, Node.js), aplicaciones móviles nativas de alto rendimiento (Android) e interfaces web reactivas con GSAP, TypeScript y Next.js. Estudiante del último año de la Tecnicatura Universitaria en Desarrollo de Software (ULP).",
+    shortBio: "Desarrollador full-stack y mobile. Backends en .NET y Node, apps Android nativas y web con TypeScript. Último año de la Tecnicatura en Desarrollo de Software (ULP).",
     location: "San Luis, Argentina (UTC-3)",
     status: {
       text: "Disponible para oportunidades laborales & proyectos",
