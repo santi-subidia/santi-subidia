@@ -2,113 +2,336 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Paleta "ilustrada": tinta azul marino, papel cálido, amarillo y coral.
+ * Las ilustraciones usan las mismas variables, así cambian solas con el tema.
+ */
 :root {
-  --bg-color: #0b0d13;
-  --surface-color: #151a26;
-  --primary-glow: rgba(99, 102, 241, 0.35);
-  --secondary-glow: rgba(6, 182, 212, 0.35);
+  --paper: 251 248 241;
+  --paper-raised: 243 237 224;
+  --ink: 29 43 79;
+  --ink-muted: 80 90 115;
+  --ink-faint: 136 144 163;
+  --sun: 255 201 77;
+  --coral: 239 99 73;
+  --hair: 107 74 58;
+  --rule: 221 212 194;
+  --signal: 42 128 84;
+  color-scheme: light;
 }
 
-html {
-  background-color: #0b0d13;
+.dark {
+  --paper: 20 27 46;
+  --paper-raised: 29 38 62;
+  --ink: 244 238 226;
+  --ink-muted: 178 186 202;
+  --ink-faint: 128 137 158;
+  --sun: 240 186 64;
+  --coral: 255 124 100;
+  --hair: 150 108 86;
+  --rule: 50 62 92;
+  --signal: 112 200 150;
   color-scheme: dark;
 }
 
-body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  background-color: #0b0d13;
-  color: #f8fafc;
-  overflow-x: hidden;
+/* La tarjeta de contacto es siempre amarilla con tinta azul, en ambos temas. */
+.contact-card {
+  --ink: 29 43 79;
+  --paper: 255 251 240;
+  --sun: 255 255 255;
+  --coral: 239 99 73;
+  background-color: #ffc94d;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
+@layer base {
+  html {
+    @apply bg-paper text-ink;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
 
-::-webkit-scrollbar-track {
-  background: #0b0d13;
-}
+  body {
+    @apply font-sans antialiased;
+  }
 
-::-webkit-scrollbar-thumb {
-  background: #262e40;
-  border-radius: 9999px;
-}
+  ::selection {
+    @apply bg-sun text-navy;
+  }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #6366f1;
-}
+  :focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-coral;
+  }
 
-/* Glass Components */
-.glass-panel {
-  background: rgba(21, 26, 38, 0.7);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(38, 46, 64, 0.8);
-  transform: translateZ(0);
-}
-
-.glass-card {
-  background: #151a26;
-  border: 1px solid #262e40;
-  transform: translateZ(0);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background-color 0.3s ease;
-}
-
-.glass-card:hover {
-  background: rgba(24, 29, 42, 0.95);
-  border-color: rgba(6, 182, 212, 0.6);
-  box-shadow: 0 25px 65px -10px rgba(6, 182, 212, 0.25), 0 0 25px -5px rgba(99, 102, 241, 0.3);
-}
-
-.glass-pill {
-  background: rgba(28, 35, 51, 0.75);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid #262e40;
-  transform: translateZ(0);
-}
-
-/* Kinetic split text mask */
-.char-wrap {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-}
-
-.line-wrap {
-  overflow: hidden;
-}
-
-/* Lenis smooth scroll class */
-html.lenis, html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
-.lenis.lenis-smooth iframe {
-  pointer-events: none;
-}
-
-/* Pulse beacon */
-@keyframes ping-slow {
-  75%, 100% {
-    transform: scale(2);
-    opacity: 0;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-.animate-ping-slow {
-  animation: ping-slow 2.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12;
+  }
+
+  .meta {
+    @apply font-mono text-[0.75rem] uppercase tracking-[0.08em] text-ink-muted;
+  }
+
+  .link {
+    @apply underline decoration-coral decoration-2 underline-offset-[0.25em] transition-colors hover:text-coral;
+  }
+
+  /* Botón "impreso": borde de tinta y sombra sólida desplazada que se hunde al presionar. */
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-xl border-2 border-ink px-5 py-2.5 text-[0.9375rem] font-semibold;
+    box-shadow: 4px 4px 0 rgb(var(--ink));
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 rgb(var(--ink));
+  }
+
+  .btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 rgb(var(--ink));
+  }
+
+  .btn-sun {
+    @apply btn bg-sun text-navy;
+  }
+
+  .btn-paper {
+    @apply btn bg-paper text-ink;
+  }
+
+  .btn-sm {
+    @apply rounded-lg px-3.5 py-1.5 text-sm;
+    box-shadow: 3px 3px 0 rgb(var(--ink));
+  }
+
+  /* Tarjeta con el mismo lenguaje que los botones. */
+  .card {
+    @apply rounded-2xl border-2 border-ink bg-paper;
+    box-shadow: 6px 6px 0 rgb(var(--ink));
+  }
+
+  .section-title {
+    @apply font-display text-[clamp(2.25rem,5vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.01em];
+  }
+
+  /* Resaltador amarillo que se "pinta" detrás del texto al aparecer. */
+  .hl {
+    background-image: linear-gradient(rgb(var(--sun)), rgb(var(--sun)));
+    background-repeat: no-repeat;
+    background-position: 0 88%;
+    background-size: 100% 0.38em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding: 0 0.08em;
+  }
+
+  /* En oscuro el texto es claro: el resaltador va más translúcido para no comerse el contraste. */
+  .dark .hl {
+    background-image: linear-gradient(rgb(var(--sun) / 0.38), rgb(var(--sun) / 0.38));
+  }
+
+  /* Fondo de puntos para ilustraciones. */
+  .dots {
+    background-image: radial-gradient(rgb(var(--ink) / 0.22) 1.4px, transparent 1.6px);
+    background-size: 14px 14px;
+  }
+}
+
+/* ---------- Ilustraciones ---------- */
+
+.illo .line {
+  fill: none;
+  stroke: rgb(var(--ink));
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.illo .line-fill {
+  fill: rgb(var(--paper));
+}
+
+.illo .fill-sun {
+  fill: rgb(var(--sun));
+}
+
+.illo .fill-coral {
+  fill: rgb(var(--coral));
+}
+
+.illo .fill-hair {
+  fill: rgb(var(--hair));
+}
+
+.illo .fill-ink {
+  fill: rgb(var(--ink));
+}
+
+/* ---------- Animaciones (solo si el usuario no pidió menos movimiento) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--delay, 0s);
+  }
+
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* El resaltador se pinta de izquierda a derecha. */
+  .js .hl {
+    background-size: 0% 0.38em;
+    transition: background-size 0.9s cubic-bezier(0.6, 0, 0.2, 1) 0.35s;
+  }
+
+  .js .is-visible .hl,
+  .js .hl.is-visible {
+    background-size: 100% 0.38em;
+  }
+
+  /* Las ilustraciones se dibujan: el trazo avanza y el relleno se desplaza a su lugar. */
+  .js [data-reveal] .illo .line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.3s cubic-bezier(0.6, 0, 0.3, 1) 0.15s;
+  }
+
+  .js [data-reveal].is-visible .illo .line {
+    stroke-dashoffset: 0;
+  }
+
+  .js [data-reveal] .illo .offset {
+    opacity: 0;
+    transform: translate(-6px, -6px);
+    transition:
+      opacity 0.5s ease 0.9s,
+      transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) 0.9s;
+  }
+
+  .js [data-reveal].is-visible .illo .offset {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Personaje */
+  .character .blink {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blink 5s infinite;
+  }
+
+  .character .head {
+    transform-box: view-box;
+    transform-origin: 200px 320px;
+    transition: transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+
+  .character .eyes,
+  .character .brows {
+    transition: transform 0.12s linear;
+  }
+
+  .character .torso {
+    transform-box: view-box;
+    transform-origin: 200px 440px;
+    animation: breathe 4s ease-in-out infinite;
+  }
+
+  .character.is-hopping .figure {
+    animation: hop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  .bubble {
+    transition:
+      opacity 0.25s ease,
+      transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  .bubble.is-changing {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+
+  /* Sobre de contacto: la carta asoma al pasar el cursor. */
+  .envelope .letter {
+    transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+
+  .contact-art:hover .letter,
+  .contact-art:focus-visible .letter {
+    transform: translateY(-22px);
+  }
+}
+
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.012);
+  }
+}
+
+@keyframes hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-14px);
+  }
+}
+
+/* ---------- Varios ---------- */
+
+.code-block {
+  @apply overflow-x-auto rounded-xl border-2 border-ink bg-paper-raised p-4 font-mono text-[0.8125rem] leading-relaxed text-ink;
+  tab-size: 2;
+}
+
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] .summary-icon {
+  transform: rotate(45deg);
+}
+
+dialog::backdrop {
+  background: rgb(var(--ink) / 0.55);
+  backdrop-filter: blur(2px);
 }

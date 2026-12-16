@@ -1,96 +1,42 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/jpeg" href="/logo.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Santiago Subidia — Software Developer | Full-Stack & Mobile</title>
-    <meta name="description" content="Portfolio de Santiago Subidia — Desarrollador de Software especializado en Backend (.NET, Node.js), Mobile (Android Nativo) y Web moderna. Diseñado con GSAP y Lenis." />
-    
-    <!-- Preload critical loader image for instant display -->
-    <link rel="preload" as="image" href="/developer-loader.png" />
-    
-    <!-- Google Fonts: Syne, Inter, JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <title>Santiago Subidia — Desarrollador Full-Stack & Mobile</title>
+    <meta name="description" content="Portfolio de Santiago Subidia, desarrollador de software en San Luis, Argentina. Backends en .NET y Node.js, apps Android nativas y aplicaciones web." />
+    <meta name="theme-color" content="#fbf8f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141b2e" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://santi-subidia.vercel.app/" />
+    <meta property="og:title" content="Santiago Subidia — Desarrollador Full-Stack & Mobile" />
+    <meta property="og:description" content="Backends en .NET, apps Android nativas y web, de la base de datos a la interfaz." />
+    <meta property="og:image" content="https://santi-subidia.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Santiago Subidia, desarrollador Full-Stack &amp; Mobile, con su personaje ilustrado" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Tema antes de pintar, para evitar el destello al cargar en modo oscuro -->
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (e) {}
+        if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) d.classList.add('dark');
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400..700&family=Zilla+Slab:wght@500;600;700&display=swap" rel="stylesheet" />
   </head>
-  <body class="bg-background text-foreground selection:bg-primary/30 selection:text-white antialiased overflow-x-hidden">
-    <!-- Grain Noise Overlay -->
-    <div class="fixed inset-0 pointer-events-none z-50 opacity-[0.03] bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
-
-    <!-- Custom Cursor -->
-    <div id="custom-cursor" class="hidden md:block fixed top-0 left-0 w-8 h-8 rounded-full border border-primary/60 pointer-events-none z-50 -translate-x-1/2 -translate-y-1/2 transition-transform duration-75 mix-blend-difference">
-      <div class="w-1.5 h-1.5 bg-secondary rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
-    </div>
-
-    <!-- Preloader / Kinetic Curtain -->
-    <div id="preloader" class="fixed inset-0 z-50 bg-[#07090e] flex flex-col items-center justify-center p-6 select-none overflow-hidden">
-      <!-- Ambient Glow Behind Avatar -->
-      <div class="loader-glow absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-tr from-indigo-600/25 via-cyan-500/20 to-transparent blur-3xl pointer-events-none opacity-0"></div>
-
-      <!-- Developer Character Avatar Container -->
-      <div class="loader-avatar-wrap relative mb-6 flex flex-col items-center justify-center opacity-0 scale-90">
-        <img
-          src="/developer-loader.png"
-          alt="Santiago Subidia Loading Workspace"
-          class="loader-img w-auto h-40 sm:h-48 md:h-56 max-h-[35vh] object-contain drop-shadow-[0_15px_35px_rgba(6,182,212,0.3)]"
-        />
-      </div>
-
-      <!-- Title & Subtitle -->
-      <div class="overflow-hidden mb-1.5 text-center">
-        <h1 class="loader-title text-2xl sm:text-4xl font-display font-extrabold tracking-tight text-white translate-y-full">
-          SANTIAGO SUBIDIA
-        </h1>
-      </div>
-      <div class="overflow-hidden mb-6 text-center">
-        <p class="loader-subtitle text-xs font-mono text-cyan-400 tracking-widest uppercase translate-y-full flex items-center justify-center gap-2">
-          <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>FULL-STACK & MOBILE</span>
-        </p>
-      </div>
-
-      <!-- Progress Bar with Glow -->
-      <div class="w-56 sm:w-72 h-[3px] bg-[#1c2333] relative overflow-hidden rounded-full border border-surface-border/50">
-        <div id="loader-progress" class="absolute top-0 left-0 bottom-0 w-0 bg-gradient-to-r from-primary via-indigo-400 to-secondary shadow-[0_0_12px_rgba(6,182,212,0.6)]"></div>
-      </div>
-
-      <!-- Telemetry Info Row -->
-      <div class="w-56 sm:w-72 mt-3 flex items-center justify-between font-mono text-xs">
-        <span id="loader-status" class="text-slate-400">Iniciando entorno...</span>
-        <span id="loader-counter" class="text-cyan-300 font-semibold">0%</span>
-      </div>
-    </div>
-
-    <!-- App Main Container -->
-    <div id="app" class="relative opacity-0 flex flex-col min-h-screen">
-      <!-- Navbar -->
-      <header id="navbar-container" class="fixed top-0 left-0 right-0 z-40 px-4 sm:px-8 py-4 transition-all duration-300"></header>
-
-      <!-- Main Content Flow -->
-      <main class="flex-grow">
-        <!-- Hero Section -->
-        <section id="hero-section" class="relative min-h-[88vh] flex items-center justify-center pt-16 sm:pt-20 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-8"></section>
-
-        <!-- Pinned Horizontal Projects Showcase -->
-        <section id="projects-section" class="relative pt-6 pb-12"></section>
-
-        <!-- Skills Lab Section -->
-        <section id="skills-section" class="relative py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"></section>
-
-        <!-- University & Career Timeline -->
-        <section id="experience-section" class="relative py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto"></section>
-
-        <!-- Contact Terminal Section -->
-        <section id="contact-section" class="relative py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto"></section>
-      </main>
-
-      <!-- Clean Minimal Footer -->
-      <footer id="footer-container" class="relative border-t border-surface-border py-8 px-4 sm:px-6 lg:px-8"></footer>
-    </div>
-
-    <!-- Main TypeScript Entry Point -->
+  <body>
+    <!--app-->
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
