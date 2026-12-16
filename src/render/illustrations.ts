@@ -63,8 +63,7 @@ export function character(): string {
         <rect class="line" x="208" y="184" width="50" height="38" rx="12" />
         <path class="line" d="M192 200 Q200 193 208 200 M142 198 L131 194 M258 198 L269 194" />
         <path class="line" d="M201 212 Q193 234 200 239 Q205 241 209 238" />
-        <path class="line mouth-closed" d="M180 262 Q200 280 220 262" />
-        <path class="line mouth-open fill-ink" d="M178 258 Q200 298 222 258 Q200 266 178 258 Z" opacity="0" />
+        <path class="line" d="M180 262 Q200 280 220 262" />
         <circle class="line" cx="268" cy="246" r="4.5" />
       </g>
     </g>

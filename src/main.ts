@@ -95,19 +95,12 @@ function initCertificateDialog() {
 }
 
 function initCharacter() {
-  const button = document.getElementById('character');
-  const bubble = document.getElementById('bubble');
-  const svg = button?.querySelector('svg');
-  if (!button || !bubble || !svg) return;
+  const svg = document.getElementById('character')?.querySelector('svg');
+  if (!svg || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const eyes = svg.querySelector<SVGGElement>('.eyes');
   const brows = svg.querySelector<SVGGElement>('.brows');
   const head = svg.querySelector<SVGGElement>('.head');
-  const mouthOpen = svg.querySelector<SVGPathElement>('.mouth-open');
-  const mouthClosed = svg.querySelector<SVGPathElement>('.mouth-closed');
-  const lines: string[] = JSON.parse(button.dataset.lines || '[]');
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let index = 0;
 
   // Mirar hacia un punto de la pantalla (coordenadas de cliente).
   const lookAt = (clientX: number, clientY: number) => {
@@ -127,52 +120,24 @@ function initCharacter() {
     if (brows) brows.style.transform = dist < box.width * 0.6 ? 'translateY(-5px)' : '';
   };
 
-  if (!reduceMotion) {
-    let frame = 0;
-    let lastMove = Date.now();
-    window.addEventListener(
-      'pointermove',
-      (event) => {
-        lastMove = Date.now();
-        cancelAnimationFrame(frame);
-        frame = requestAnimationFrame(() => lookAt(event.clientX, event.clientY));
-      },
-      { passive: true },
-    );
+  let frame = 0;
+  let lastMove = Date.now();
+  window.addEventListener(
+    'pointermove',
+    (event) => {
+      lastMove = Date.now();
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => lookAt(event.clientX, event.clientY));
+    },
+    { passive: true },
+  );
 
-    // Sin mouse (celular) o sin movimiento: mira a lugares al azar de vez en cuando.
-    window.setInterval(() => {
-      if (Date.now() - lastMove < 4000 || document.hidden) return;
-      const box = svg.getBoundingClientRect();
-      lookAt(box.left + Math.random() * box.width * 3 - box.width, box.top + Math.random() * box.height * 1.5);
-    }, 2600);
-  }
-
-  const talk = () => {
-    if (mouthOpen && mouthClosed) {
-      mouthOpen.style.opacity = '1';
-      mouthClosed.style.opacity = '0';
-      window.setTimeout(() => {
-        mouthOpen.style.opacity = '0';
-        mouthClosed.style.opacity = '1';
-      }, 700);
-    }
-  };
-
-  button.addEventListener('click', () => {
-    if (!lines.length) return;
-    index = (index + 1) % lines.length;
-    bubble.classList.add('is-changing');
-    button.classList.remove('is-hopping');
-    // Forzar reflow para poder repetir la animación del salto.
-    void button.offsetWidth;
-    button.classList.add('is-hopping');
-    talk();
-    window.setTimeout(() => {
-      bubble.textContent = lines[index];
-      bubble.classList.remove('is-changing');
-    }, reduceMotion ? 0 : 180);
-  });
+  // Sin mouse (celular) o sin movimiento: mira a lugares al azar de vez en cuando.
+  window.setInterval(() => {
+    if (Date.now() - lastMove < 4000 || document.hidden) return;
+    const box = svg.getBoundingClientRect();
+    lookAt(box.left + Math.random() * box.width * 3 - box.width, box.top + Math.random() * box.height * 1.5);
+  }, 2600);
 }
 
 initThemeToggle();

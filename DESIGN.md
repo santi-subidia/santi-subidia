@@ -48,7 +48,7 @@ Un portfolio con personalidad: un personaje ilustrado de Santiago que mira al cu
 
 - Aparición suave con `data-reveal` (opcionalmente `--delay`).
 - Íconos: el trazo se dibuja y el relleno cae en su lugar.
-- Personaje: sigue el cursor con la mirada y la cabeza, parpadea, levanta las cejas si te acercás, salta y habla al tocarlo. Sin mouse, mira a lugares al azar.
+- Personaje: sin marco ni globo, parado sobre la franja de datos como parte de la página. Sigue el cursor con la mirada y la cabeza, parpadea, respira y levanta las cejas si te acercás. Sin mouse, mira a lugares al azar. No es un botón: no hay clic ni diálogo.
 - Todo se desactiva con `prefers-reduced-motion`. Sin JS el contenido se ve completo.
 
 ## Hacer / No hacer
