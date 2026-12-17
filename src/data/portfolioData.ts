@@ -97,6 +97,7 @@ export const PORTFOLIO_DATA = {
       metrics: ["Notificaciones Telegram en vivo", "PWA Administrativa", "Desarrollo a medida"],
       technologies: ["TypeScript", "React", "C#", ".NET", "PostgreSQL", "Tailwind CSS", "PWA", "Telegram API"],
       liveUrl: "https://www.qrayabarber.com/",
+      video: "app-agenda",
       featured: true,
       specimenType: "interactive",
       demoSnippet: `// Validación y reserva de turno
