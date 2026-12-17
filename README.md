@@ -45,13 +45,21 @@
 
 ### 🚀 Proyectos Destacados
 
-* 🦷 **[Asistente IA — Clínica Odontológica](https://github.com/santi-subidia/asistente-atencion-al-cliente)**: Agente virtual con RAG semántico y Function Calling para gestión de citas. *(Next.js, Vercel AI SDK, Supabase pgvector)*
 * 📅 **[App Agenda — Barbería](https://www.qrayabarber.com/)**: Sistema a medida de reservación y gestión de turnos con PWA y Bot de Telegram. *(.NET, React, PostgreSQL)*
 * 🧾 **[Sistema de Facturación](https://github.com/santi-subidia/sistema-facturacion-releases)**: App Desktop offline e instalable para gestión comercial con facturación electrónica y DB local. *(.NET, React, Electron, SQLite)*
 * 🍔 **[App Gastronómica](https://github.com/santi-subidia/app-gastronomia)**: App Android Nativa con backend .NET y comunicación bidireccional en tiempo real vía SignalR. *(Java, .NET, WebSockets)*
 * 🏥 **[HIS — Hospital Information System](https://github.com/santi-subidia/HIS)**: Sistema hospitalario Full-Stack con gestión avanzada de internaciones, camas y pacientes NN. *(Node.js, Express 5, Sequelize)*
 * 🏢 **[Ecosistema Inmobiliario](https://github.com/santi-subidia/inmobiliaria-tp-moviles)**: Arquitectura en dos etapas con API RESTful y cliente móvil nativo en Android. *(C#, .NET Core API, Java)*
 * 🛒 **[DreamCaps — Showcase Frontend](https://github.com/santi-subidia/dreamcaps-landing-page)**: Landing page interactiva enfocada en microinteracciones, renderizado ultra rápido y flujo directo a WhatsApp. *(Next.js, Tailwind)*
+
+### 🛠️ En lo que estoy trabajando
+
+* 💬 **Bot de WhatsApp — Guiñez Eventos** *(próximamente)*: Califica interesados, consulta fechas en Google Calendar y agenda visitas al salón, con IA y derivación a humano vía Chatwoot. *(Node.js, Fastify, PostgreSQL, Claude)*
+* 🥂 **Landing — Guiñez Eventos** *(en desarrollo)*: Sitio de presentación del salón con botón directo al bot. *(Next.js, Motion)*
+* 🧸 **[Landing — Marulina](https://github.com/santi-subidia/marulina)** *(en desarrollo)*: Catálogo de juguetes didácticos de tela con pedido por WhatsApp. *(Next.js, Tailwind)*
+* 🎂 **[Torta Studio 3D](https://github.com/santi-subidia/torta-studio-3d)** *(en desarrollo)*: Presupuestador de tortas en 3D con texturas PBR y realidad aumentada. *(React, Three.js, WebXR)*
+
+**Archivo:** [Asistente IA — Clínica Odontológica](https://github.com/santi-subidia/asistente-atencion-al-cliente) (ya no está en línea).
 
 ---
 

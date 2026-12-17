@@ -73,13 +73,6 @@ export function character(): string {
 /* ---------- Íconos de proyectos (viewBox 160 x 120) ---------- */
 
 const PROJECT_ICONS: Record<string, string> = {
-  // Globo de chat con un diente y un destello de IA
-  'asistente-atencion-al-cliente':
-    offset(`<path class="fill-sun" d="M24 18 H136 Q144 18 144 26 V78 Q144 86 136 86 H64 L44 104 L48 86 H24 Q16 86 16 78 V26 Q16 18 24 18 Z"/>`) +
-    lines(`<path d="M24 18 H136 Q144 18 144 26 V78 Q144 86 136 86 H64 L44 104 L48 86 H24 Q16 86 16 78 V26 Q16 18 24 18 Z"/>
-      <path d="M70 32 C58 32 56 46 60 56 L64 72 Q68 80 72 72 L75 62 Q80 56 85 62 L88 72 Q92 80 96 72 L100 56 C104 46 102 32 90 32 C85 32 84 35 80 35 C76 35 75 32 70 32 Z"/>
-      <path d="M124 28 V44 M116 36 H132"/>`),
-
   // Agenda con tijeras
   'app-agenda':
     offset(`<rect class="fill-sun" x="22" y="22" width="92" height="80" rx="10"/><circle class="fill-coral" cx="116" cy="98" r="9"/><circle class="fill-coral" cx="140" cy="90" r="9"/>`) +
@@ -131,6 +124,37 @@ const PROJECT_ICONS: Record<string, string> = {
       <path d="M110 86 Q148 80 154 94 Q126 102 100 92"/>
       <path d="M73 46 V88 M50 52 Q56 68 52 86"/>
       <circle cx="73" cy="42" r="4"/>`),
+
+  // Globo de chat con burbujas de escritura y un calendario con tilde
+  'guinez-eventos-bot':
+    offset(`<path class="fill-sun" d="M20 16 H112 Q120 16 120 24 V68 Q120 76 112 76 H52 L32 94 L36 76 H20 Q12 76 12 68 V24 Q12 16 20 16 Z"/><rect class="fill-coral" x="96" y="60" width="52" height="48" rx="6"/>`) +
+    lines(`<path d="M20 16 H112 Q120 16 120 24 V68 Q120 76 112 76 H52 L32 94 L36 76 H20 Q12 76 12 68 V24 Q12 16 20 16 Z"/>
+      <circle cx="44" cy="46" r="5"/><circle cx="66" cy="46" r="5"/><circle cx="88" cy="46" r="5"/>
+      <rect x="96" y="60" width="52" height="48" rx="6"/>
+      <path d="M96 74 H148 M108 54 V66 M136 54 V66 M110 90 L118 98 L134 82"/>`),
+
+  // Dos copas brindando
+  'guinez-eventos-web':
+    offset(`<path class="fill-sun" d="M40 22 H76 Q78 52 58 60 Q38 52 40 22 Z"/><path class="fill-coral" d="M84 22 H120 Q122 52 102 60 Q82 52 84 22 Z"/>`) +
+    lines(`<path d="M40 22 H76 Q78 52 58 60 Q38 52 40 22 Z M58 60 V96 M44 100 H72"/>
+      <path d="M84 22 H120 Q122 52 102 60 Q82 52 84 22 Z M102 60 V96 M88 100 H116"/>
+      <path d="M80 8 V16 M68 10 L72 16 M92 10 L88 16"/>`),
+
+  // Juguete de tela: corazón con costuras
+  'marulina':
+    offset(`<path class="fill-sun" d="M80 104 C40 80 20 60 20 40 C20 22 34 12 48 12 C62 12 74 22 80 34 C86 22 98 12 112 12 C126 12 140 22 140 40 C140 60 120 80 80 104 Z"/><circle class="fill-coral" cx="120" cy="96" r="12"/>`) +
+    lines(`<path d="M80 104 C40 80 20 60 20 40 C20 22 34 12 48 12 C62 12 74 22 80 34 C86 22 98 12 112 12 C126 12 140 22 140 40 C140 60 120 80 80 104 Z"/>
+      <path d="M36 34 L42 30 M34 48 L40 46 M42 62 L48 58 M56 76 L60 70 M120 30 L126 34 M122 46 L128 48 M114 58 L120 62 M102 70 L106 76"/>
+      <circle cx="120" cy="96" r="12"/><path d="M114 96 H126 M120 90 V102"/>`),
+
+  // Torta de dos pisos con ejes 3D
+  'torta-studio-3d':
+    offset(`<rect class="fill-sun" x="30" y="62" width="80" height="34" rx="6"/><rect class="fill-coral" x="44" y="34" width="52" height="28" rx="6"/>`) +
+    lines(`<rect x="30" y="62" width="80" height="34" rx="6"/>
+      <rect x="44" y="34" width="52" height="28" rx="6"/>
+      <path d="M20 104 H120 M70 34 V20 M66 18 Q70 10 74 18"/>
+      <path d="M30 76 Q50 84 70 76 Q90 68 110 76"/>
+      <path d="M130 100 V60 M130 100 L150 112 M130 100 L112 112 M126 64 L130 58 L134 64"/>`),
 };
 
 const FALLBACK_ICON =

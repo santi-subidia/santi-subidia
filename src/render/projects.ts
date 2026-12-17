@@ -1,4 +1,4 @@
-import { PORTFOLIO_DATA, type Project } from '../data/portfolioData';
+import { PORTFOLIO_DATA, type Project, type WorkInProgress } from '../data/portfolioData';
 import { projectIcon } from './illustrations';
 import { esc, external, icons, pad } from './util';
 
@@ -9,7 +9,7 @@ function labelsOf(project: Project): string {
   return [project.category, project.context].filter(Boolean).join(' · ');
 }
 
-function techList(project: Project): string {
+function techList(project: Pick<Project, 'technologies'>): string {
   return `<ul class="flex flex-wrap gap-2" aria-label="Tecnologías">
     ${project.technologies.map((t) => `<li class="rounded-md border border-ink/25 px-2 py-0.5 font-mono text-[0.75rem] text-ink-muted">${esc(t)}</li>`).join('')}
   </ul>`;
@@ -78,8 +78,40 @@ function renderCard(project: Project, index: number, total: number): string {
   </article>`;
 }
 
+function renderInProgress(project: WorkInProgress, index: number): string {
+  const badge = project.status === 'Próximamente' ? 'border-dashed bg-paper text-ink' : 'bg-sun text-navy';
+  return `
+  <article class="card flex flex-col p-6" aria-labelledby="project-${project.id}" data-reveal style="--delay:${(index % 2) * 0.08}s">
+    <div class="flex items-start justify-between gap-4">
+      <div class="w-24">${projectIcon(project.id)}</div>
+      <span class="rounded-lg border-2 border-ink px-2 py-0.5 font-mono text-xs font-semibold uppercase tracking-wide ${badge}">${esc(project.status)}</span>
+    </div>
+    ${project.context ? `<p class="meta mt-5">${esc(project.context)}</p>` : ''}
+    <h4 id="project-${project.id}" class="mt-1 font-display text-2xl font-bold leading-tight">${esc(project.title)}</h4>
+    <p class="mt-2 leading-snug text-ink-muted">${esc(project.description)}</p>
+    <div class="mt-5">${techList(project)}</div>
+    ${project.githubUrl ? `<div class="mt-auto pt-6"><a href="${esc(project.githubUrl)}" ${external} class="btn-paper btn-sm">Código ${icons.arrowUpRight}</a></div>` : ''}
+  </article>`;
+}
+
+function renderArchived(): string {
+  const { archived } = PORTFOLIO_DATA;
+  if (!archived.length) return '';
+  return `
+  <div class="mt-16" data-reveal>
+    <h3 class="font-display text-xl font-bold">Archivo</h3>
+    <ul class="mt-4 space-y-2">
+      ${archived
+        .map(
+          (a) => `<li class="text-ink-muted"><a href="${esc(a.githubUrl)}" ${external} class="inline-flex items-center gap-1 font-semibold text-ink underline decoration-dashed underline-offset-4 hover:decoration-solid">${esc(a.title)} ${icons.arrowUpRight}</a> — ${esc(a.note)}</li>`,
+        )
+        .join('')}
+    </ul>
+  </div>`;
+}
+
 export function renderProjects(): string {
-  const { projects } = PORTFOLIO_DATA;
+  const { projects, inProgress } = PORTFOLIO_DATA;
   const featured = projects.slice(0, FEATURED_COUNT);
   const rest = projects.slice(FEATURED_COUNT);
 
@@ -102,5 +134,19 @@ export function renderProjects(): string {
           </div>`
         : ''
     }
+
+    ${
+      inProgress.length
+        ? `<div class="mt-20 max-w-2xl" data-reveal>
+            <h3 class="font-display text-3xl font-bold">En lo que estoy <span class="hl">trabajando</span></h3>
+            <p class="mt-3 text-lg text-ink-muted">Proyectos que están en camino. Algunos son de clientes y su código es privado.</p>
+          </div>
+          <div class="mt-8 grid gap-8 md:grid-cols-2">
+            ${inProgress.map((p, i) => renderInProgress(p, i)).join('')}
+          </div>`
+        : ''
+    }
+
+    ${renderArchived()}
   </section>`;
 }
