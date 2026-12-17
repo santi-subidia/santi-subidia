@@ -181,6 +181,7 @@ public async Task<ActionResult<PedidoDto>> CrearPedido([FromBody] RegistrarPedid
       metrics: ["Flujo de pacientes NN", "Gestión de camas y restricciones", "Express 5 + Sequelize"],
       technologies: ["Node.js", "Express 5", "Sequelize ORM", "MySQL", "Pug", "Zod", "bcrypt"],
       githubUrl: "https://github.com/santi-subidia/HIS",
+      video: "his-hospital-system",
       featured: true,
       specimenType: "interactive",
       demoSnippet: `// Validación y registro de internación con Zod & Sequelize
