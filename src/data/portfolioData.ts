@@ -11,6 +11,8 @@ export interface Project {
   technologies: string[];
   githubUrl?: string;
   liveUrl?: string;
+  /** Nombre del clip en public/projects/ (sin extensión): se buscan .mp4, .webm y .jpg (imagen fija). */
+  video?: string;
   featured: boolean;
   specimenType: "interactive" | "dashboard" | "creative" | "systems";
   demoSnippet?: string;
@@ -25,6 +27,8 @@ export interface WorkInProgress {
   description: string;
   technologies: string[];
   githubUrl?: string;
+  /** Nombre del clip en public/projects/ (sin extensión): se buscan .mp4, .webm y .jpg (imagen fija). */
+  video?: string;
 }
 
 /** Proyecto que ya no está en funcionamiento: queda solo el enlace al repositorio. */
@@ -227,6 +231,7 @@ public async Task<IEnumerable<Contrato>> ObtenerContratosVigentesAsync() {
       technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel", "WhatsApp API"],
       githubUrl: "https://github.com/santi-subidia/dreamcaps-landing-page",
       liveUrl: "https://dreamcaps-landing-page.vercel.app",
+      video: "dreamcaps-landing-page",
       featured: true,
       specimenType: "creative",
       demoSnippet: `// Generación dinámica de enlace de conversión a WhatsApp
@@ -271,6 +276,7 @@ export function createWhatsAppInquiryLink(productName: string, phone = "54266417
       description: "Presupuestador de tortas en 3D: se elige tamaño, bizcochuelo, rellenos y decoración, y se ve en tiempo real sobre una mesa a escala con texturas PBR. Calcula el presupuesto, lo envía por WhatsApp y permite ver la torta en realidad aumentada.",
       technologies: ["React", "TypeScript", "Three.js", "WebXR", "model-viewer", "Tailwind CSS"],
       githubUrl: "https://github.com/santi-subidia/torta-studio-3d",
+      video: "torta-studio-3d",
     },
   ] as WorkInProgress[],
 

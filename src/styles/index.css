@@ -511,6 +511,11 @@
   transform: none;
 }
 
+/* Clips de proyectos: fondo neutro mientras carga la imagen fija. */
+.project-video {
+  background-color: rgb(var(--paper-raised));
+}
+
 /* ---------- Varios ---------- */
 
 .code-block {

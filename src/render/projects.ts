@@ -34,6 +34,24 @@ function links(project: Project, small = false): string {
   return items.length ? `<div class="flex flex-wrap gap-3">${items.join('')}</div>` : '';
 }
 
+/**
+ * Clip del proyecto, sin sonido y en loop. No se descarga hasta que entra en pantalla
+ * (ver initProjectVideos en main.ts); con "reducir movimiento" queda la imagen fija.
+ */
+function projectVideo(name: string, title: string, className = ''): string {
+  const base = `/projects/${esc(name)}`;
+  return `<video class="project-video ${className}" muted loop playsinline preload="none" poster="${base}.jpg" aria-label="Video de ${esc(title)} en funcionamiento" data-project-video>
+    <source src="${base}.webm" type="video/webm" />
+    <source src="${base}.mp4" type="video/mp4" />
+  </video>`;
+}
+
+function cardVideo(project: { video?: string; title: string }): string {
+  return project.video
+    ? `<div class="-mx-6 -mt-6 mb-5 aspect-[16/10] overflow-hidden rounded-t-[14px] border-b-2 border-ink">${projectVideo(project.video, project.title, 'h-full w-full object-cover')}</div>`
+    : '';
+}
+
 function details(label: string, body: string): string {
   return `<details>
     <summary class="inline-flex items-center gap-2 rounded-lg py-1 text-sm font-semibold text-ink-muted transition-colors hover:text-ink">${icons.plus} ${label}</summary>
@@ -45,9 +63,9 @@ function renderFeatured(project: Project, index: number, total: number): string 
   const flip = index % 2 === 1;
   return `
   <article class="featured-project grid items-start gap-x-12 gap-y-8 py-12 md:grid-cols-12 md:py-16" aria-labelledby="project-${project.id}" data-reveal>
-    <div class="card dots relative grid aspect-[4/3] place-items-center p-8 md:sticky md:top-28 md:col-span-5 ${flip ? 'md:order-last' : ''}">
+    <div class="card dots relative grid ${project.video ? 'aspect-[16/10] overflow-hidden' : 'aspect-[4/3] p-8'} place-items-center md:sticky md:top-28 md:col-span-5 ${flip ? 'md:order-last' : ''}">
+      ${project.video ? projectVideo(project.video, project.title, 'absolute inset-0 h-full w-full object-cover') : projectIcon(project.id)}
       <span class="absolute left-4 top-4 rounded-lg border-2 border-ink bg-paper px-2 py-0.5 font-mono text-sm font-medium">${pad(index + 1)}/${pad(total)}</span>
-      ${projectIcon(project.id)}
       <span class="project-progress" aria-hidden="true"></span>
     </div>
 
@@ -66,9 +84,10 @@ function renderFeatured(project: Project, index: number, total: number): string 
 function renderCard(project: Project, index: number, total: number): string {
   return `
   <article class="card flex flex-col p-6" aria-labelledby="project-${project.id}" data-reveal="paper" style="--delay:${(index % 2) * 0.08}s">
+    ${cardVideo(project)}
     <div class="flex items-start justify-between gap-4">
-      <div class="w-28">${projectIcon(project.id)}</div>
-      <span class="font-mono text-sm text-ink-faint">${pad(index + 1)}/${pad(total)}</span>
+      ${project.video ? '' : `<div class="w-28">${projectIcon(project.id)}</div>`}
+      <span class="${project.video ? 'ml-auto' : ''} font-mono text-sm text-ink-faint">${pad(index + 1)}/${pad(total)}</span>
     </div>
     <p class="meta mt-5">${esc(labelsOf(project))}</p>
     <h3 id="project-${project.id}" class="mt-1 font-display text-2xl font-bold leading-tight">${esc(project.title)}</h3>
@@ -83,9 +102,10 @@ function renderInProgress(project: WorkInProgress, index: number): string {
   const badge = project.status === 'Próximamente' ? 'border-dashed bg-paper text-ink' : 'bg-sun text-navy';
   return `
   <article class="card flex flex-col p-6" aria-labelledby="project-${project.id}" data-reveal="paper" style="--delay:${(index % 2) * 0.08}s">
+    ${cardVideo(project)}
     <div class="flex items-start justify-between gap-4">
-      <div class="w-24">${projectIcon(project.id)}</div>
-      <span class="rounded-lg border-2 border-ink px-2 py-0.5 font-mono text-xs font-semibold uppercase tracking-wide ${badge}">${esc(project.status)}</span>
+      ${project.video ? '' : `<div class="w-24">${projectIcon(project.id)}</div>`}
+      <span class="${project.video ? 'ml-auto ' : ''}rounded-lg border-2 border-ink px-2 py-0.5 font-mono text-xs font-semibold uppercase tracking-wide ${badge}">${esc(project.status)}</span>
     </div>
     ${project.context ? `<p class="meta mt-5">${esc(project.context)}</p>` : ''}
     <h4 id="project-${project.id}" class="mt-1 font-display text-2xl font-bold leading-tight">${esc(project.title)}</h4>

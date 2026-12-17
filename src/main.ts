@@ -248,7 +248,25 @@ function initScrollProgress() {
   window.addEventListener('resize', schedule);
 }
 
+/** Los clips de proyectos se reproducen solo mientras están en pantalla. */
+function initProjectVideos() {
+  const videos = document.querySelectorAll<HTMLVideoElement>('[data-project-video]');
+  if (reducedMotion || !('IntersectionObserver' in window)) return; // queda la imagen fija
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const video = entry.target as HTMLVideoElement;
+        if (entry.isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      }
+    },
+    { threshold: 0.25 },
+  );
+  videos.forEach((v) => observer.observe(v));
+}
+
 initThemeToggle();
+initProjectVideos();
 initTone();
 initCompanion();
 initCurrentProject();
