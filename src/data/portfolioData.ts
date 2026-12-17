@@ -258,6 +258,7 @@ export function createWhatsAppInquiryLink(productName: string, phone = "54266417
       context: "Cliente",
       description: "Sitio de presentación del salón, con SEO local y un botón de WhatsApp que lleva directo al bot.",
       technologies: ["Next.js", "React", "TypeScript", "Motion", "Lenis"],
+      video: "guinez-eventos-web",
     },
     {
       id: "marulina",
@@ -267,6 +268,7 @@ export function createWhatsAppInquiryLink(productName: string, phone = "54266417
       description: "Landing para un taller artesanal de juguetes didácticos de tela: catálogo filtrable por categoría, detalle de cada pieza y pedido por WhatsApp con mensaje armado.",
       technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
       githubUrl: "https://github.com/santi-subidia/marulina",
+      video: "marulina",
     },
     {
       id: "torta-studio-3d",
