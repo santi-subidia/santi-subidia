@@ -140,7 +140,119 @@ function initCharacter() {
   }, 2600);
 }
 
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SECTION_IDS = ['top', 'trabajo', 'stack', 'formacion', 'contacto'];
+
+/** Avisa qué sección ocupa el centro de la pantalla. */
+function onSectionChange(callback: (id: string) => void) {
+  const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+  if (!sections.length || !('IntersectionObserver' in window)) return;
+  let current = '';
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting && entry.target.id !== current) {
+          current = entry.target.id;
+          callback(current);
+        }
+      }
+    },
+    { rootMargin: '-50% 0px -50% 0px', threshold: 0 },
+  );
+  sections.forEach((el) => observer.observe(el));
+}
+
+/** 6: el tono del papel de fondo cambia según la sección. */
+function initTone() {
+  onSectionChange((id) => {
+    if (id === 'top') delete document.documentElement.dataset.tone;
+    else document.documentElement.dataset.tone = id;
+  });
+}
+
+/** 4: el personaje chico acompaña el scroll y cambia de objeto según la sección. */
+function initCompanion() {
+  const el = document.getElementById('companion');
+  const bubble = el?.querySelector<HTMLElement>('[data-companion-text]');
+  if (!el || !bubble) return;
+  const props = el.querySelectorAll<SVGGElement>('.prop');
+  const lines: Record<string, string> = {
+    trabajo: '¡Mirá lo que construí!',
+    stack: 'Mis herramientas',
+    formacion: 'Siempre aprendiendo',
+    contacto: '¿Hablamos?',
+  };
+  let timer: number | undefined;
+  onSectionChange((id) => {
+    const shown = id !== 'top';
+    el.classList.toggle('is-shown', shown);
+    props.forEach((prop) => prop.classList.toggle('is-active', prop.dataset.prop === id));
+    clearTimeout(timer);
+    bubble.classList.remove('is-shown');
+    if (!shown) return;
+    bubble.textContent = lines[id] ?? '';
+    timer = window.setTimeout(() => {
+      bubble.classList.add('is-shown');
+      timer = window.setTimeout(() => bubble.classList.remove('is-shown'), 2600);
+    }, 350);
+  });
+}
+
+/** 5: el proyecto grande que se está leyendo redibuja su ícono. */
+function initCurrentProject() {
+  const projects = document.querySelectorAll<HTMLElement>('.featured-project');
+  if (!('IntersectionObserver' in window)) {
+    projects.forEach((p) => p.classList.add('is-current'));
+    return;
+  }
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.target.classList.toggle('is-current', e.isIntersecting)),
+    { rootMargin: '-40% 0px -40% 0px', threshold: 0 },
+  );
+  projects.forEach((p) => observer.observe(p));
+}
+
+/** 1 y 5: separadores que se trazan con el scroll y barra de progreso de cada proyecto. */
+function initScrollProgress() {
+  const dividers = [...document.querySelectorAll<SVGSVGElement>('[data-divider]')];
+  const projects = [...document.querySelectorAll<HTMLElement>('.featured-project')];
+  const clamp = (n: number) => Math.min(1, Math.max(0, n));
+
+  if (reducedMotion) {
+    dividers.forEach((d) => d.classList.add('is-drawn'));
+    return;
+  }
+
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const vh = window.innerHeight;
+    for (const d of dividers) {
+      const top = d.getBoundingClientRect().top;
+      // Empieza a trazarse al asomar por abajo y termina al llegar a ~45% de la pantalla.
+      const draw = clamp((vh - top) / (vh * 0.55));
+      d.style.setProperty('--draw', draw.toFixed(3));
+      d.classList.toggle('is-drawn', draw > 0.85);
+    }
+    for (const p of projects) {
+      const box = p.getBoundingClientRect();
+      const progress = clamp((vh * 0.5 - box.top) / box.height);
+      p.style.setProperty('--p', progress.toFixed(3));
+    }
+  };
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+  update();
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+}
+
 initThemeToggle();
+initTone();
+initCompanion();
+initCurrentProject();
+initScrollProgress();
 initCharacter();
 initHeaderBorder();
 initReveal();

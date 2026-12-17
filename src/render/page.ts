@@ -4,6 +4,7 @@ import { renderHeader } from './header';
 import { renderHero } from './hero';
 import { renderProjects } from './projects';
 import { renderStack } from './stack';
+import { companion, divider } from './illustrations';
 
 /**
  * Genera todo el contenido de la página como HTML estático.
@@ -16,10 +17,18 @@ export function renderPage(): string {
   ${renderHeader()}
   <main>
     ${renderHero()}
+    ${divider(0)}
     ${renderProjects()}
+    ${divider(1)}
     ${renderStack()}
+    ${divider(2)}
     ${renderEducation()}
+    ${divider(3)}
     ${renderContact()}
   </main>
+  <a href="#top" id="companion" class="companion" aria-label="Volver al inicio" data-section="">
+    <span class="companion-bubble" data-companion-text></span>
+    ${companion()}
+  </a>
   ${renderFooter()}`;
 }

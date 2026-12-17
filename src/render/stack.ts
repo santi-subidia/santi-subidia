@@ -24,7 +24,7 @@ export function renderStack(): string {
         ${groups
           .map(
             (group, i) => `
-          <div class="card p-6" data-reveal style="--delay:${(i % 2) * 0.08}s">
+          <div class="card p-6" data-reveal="paper" style="--delay:${(i % 2) * 0.08}s">
             <h3 class="flex items-center gap-3 font-display text-2xl font-bold">
               <span class="h-4 w-4 rotate-45 rounded-[3px] border-2 border-ink ${group.tint}" aria-hidden="true"></span>
               ${esc(group.name)}

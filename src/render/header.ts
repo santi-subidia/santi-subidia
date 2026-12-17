@@ -11,7 +11,7 @@ const NAV = [
 export function renderHeader(): string {
   const { developer } = PORTFOLIO_DATA;
   return `
-  <header id="site-header" class="sticky top-0 z-40 border-b-2 border-transparent bg-paper/90 backdrop-blur-md transition-colors duration-300">
+  <header id="site-header" class="sticky top-0 z-40 border-b-2 border-transparent backdrop-blur-md transition-colors duration-300">
     <div class="page flex h-[4.5rem] items-center justify-between gap-6">
       <a href="#top" class="group flex items-center gap-3" aria-label="${esc(developer.name)}, ir al inicio">
         <span class="transition-transform duration-300 group-hover:-rotate-6">${logo('h-7 w-auto')}</span>

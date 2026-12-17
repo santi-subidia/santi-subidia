@@ -32,9 +32,10 @@ const HAIR =
 const EAR_L = 'M134 200 C112 192 106 236 134 240 Z';
 const EAR_R = 'M266 200 C288 192 294 236 266 240 Z';
 
-export function character(): string {
+/** Personaje completo. `extra` se dibuja encima (lo usa el acompañante para sus objetos). */
+export function character(extra = '', className = 'h-auto w-full'): string {
   return drawable(`
-  <svg class="illo character h-auto w-full overflow-visible" viewBox="0 0 400 440" aria-hidden="true" focusable="false">
+  <svg class="illo character ${className} overflow-visible" viewBox="0 0 400 440" aria-hidden="true" focusable="false">
     <g class="figure">
       <g class="torso">
         <path class="line-fill" d="${TORSO}" />
@@ -67,7 +68,84 @@ export function character(): string {
         <circle class="line" cx="268" cy="246" r="4.5" />
       </g>
     </g>
+    ${extra}
   </svg>`);
+}
+
+/* ---------- Acompañante: el personaje chico con un objeto por sección ---------- */
+
+const COMPANION_PROPS: Record<string, string> = {
+  // Notebook con código
+  trabajo: `<g class="prop" data-prop="trabajo">
+      <rect class="fill-sun" x="126" y="354" width="164" height="92" rx="8"/>
+      <rect class="line-fill" x="118" y="346" width="164" height="92" rx="8"/>
+      <rect class="line" x="118" y="346" width="164" height="92" rx="8"/>
+      <path class="line" d="M176 376 L160 392 L176 408 M224 376 L240 392 L224 408 M208 370 L192 414"/>
+    </g>`,
+  // Llave inglesa
+  stack: `<g class="prop" data-prop="stack"><g transform="rotate(-24 60 380)">
+      <rect class="fill-coral" x="54" y="330" width="30" height="128" rx="13"/>
+      <rect class="line-fill" x="46" y="322" width="30" height="128" rx="13"/>
+      <rect class="line" x="46" y="322" width="30" height="128" rx="13"/>
+      <path class="line-fill" d="M38 292 A38 38 0 1 0 84 292 L72 292 L72 318 L50 318 L50 292 Z"/>
+      <path class="line" d="M38 292 A38 38 0 1 0 84 292 L72 292 L72 318 L50 318 L50 292 Z"/>
+    </g></g>`,
+  // Birrete
+  formacion: `<g class="prop" data-prop="formacion">
+      <path class="line-fill" d="M150 104 V138 Q200 160 250 138 V104 Z"/>
+      <path class="line" d="M150 104 V138 Q200 160 250 138 V104"/>
+      <path class="fill-sun" transform="translate(6 6)" d="M106 92 L200 52 L294 92 L200 132 Z"/>
+      <path class="line-fill" d="M106 92 L200 52 L294 92 L200 132 Z"/>
+      <path class="line" d="M106 92 L200 52 L294 92 L200 132 Z M200 92 L288 112 V150"/>
+      <circle class="fill-coral" cx="288" cy="156" r="7"/>
+    </g>`,
+  // Sobre
+  contacto: `<g class="prop" data-prop="contacto">
+      <rect class="fill-coral" x="282" y="344" width="108" height="72" rx="6"/>
+      <rect class="line-fill" x="274" y="336" width="108" height="72" rx="6"/>
+      <rect class="line" x="274" y="336" width="108" height="72" rx="6"/>
+      <path class="line" d="M274 340 L328 380 L382 340"/>
+    </g>`,
+};
+
+export function companion(): string {
+  return character(Object.values(COMPANION_PROPS).join(''), 'h-auto w-full');
+}
+
+/* ---------- Separadores entre secciones ---------- */
+
+/** Línea ondulada a mano, de x0 a x1, alrededor de y=30. */
+function wave(x0: number, x1: number, seed: number): string {
+  const step = 40;
+  let d = `M${x0} 30`;
+  for (let x = x0, k = seed; x < x1; x += step, k++) {
+    const amp = 7 + ((k * 7) % 5);
+    d += ` Q${x + step / 2} ${k % 2 ? 30 - amp : 30 + amp} ${Math.min(x + step, x1)} 30`;
+  }
+  return d;
+}
+
+const DIVIDER_DOODLES = [
+  // Estrella
+  { fill: 'M260 6 L267 22 L284 23 L271 34 L275 51 L260 42 L245 51 L249 34 L236 23 L253 22 Z', line: 'M260 6 L267 22 L284 23 L271 34 L275 51 L260 42 L245 51 L249 34 L236 23 L253 22 Z' },
+  // Rulo con flecha hacia abajo
+  { fill: 'M248 18 a14 14 0 1 0 24 0 a14 14 0 1 0 -24 0', line: 'M232 30 C244 -4 286 4 276 30 C268 50 244 44 252 24 C258 10 280 12 286 30 M280 24 L286 32 L292 24' },
+  // Corazón
+  { fill: 'M260 52 C232 34 236 10 252 12 C258 13 260 18 260 22 C260 18 262 13 268 12 C284 10 288 34 260 52 Z', line: 'M260 52 C232 34 236 10 252 12 C258 13 260 18 260 22 C260 18 262 13 268 12 C284 10 288 34 260 52 Z' },
+  // Avión de papel
+  { fill: 'M232 34 L290 10 L270 52 Z', line: 'M232 34 L290 10 L270 52 L262 38 Z M262 38 L290 10' },
+];
+
+export function divider(index: number): string {
+  const doodle = DIVIDER_DOODLES[index % DIVIDER_DOODLES.length];
+  return drawable(`<div class="page py-2" aria-hidden="true">
+    <svg class="illo divider mx-auto block h-auto w-full max-w-[520px] overflow-visible" viewBox="0 0 520 60" focusable="false" data-divider>
+      <g class="offset"><path class="${index % 2 ? 'fill-coral' : 'fill-sun'}" transform="translate(5 5)" d="${doodle.fill}"/></g>
+      <path class="line" d="${wave(8, 218, index)}"/>
+      <path class="line" d="${doodle.line}"/>
+      <path class="line" d="${wave(302, 512, index + 3)}"/>
+    </svg>
+  </div>`);
 }
 
 /* ---------- Íconos de proyectos (viewBox 160 x 120) ---------- */

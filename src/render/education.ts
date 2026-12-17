@@ -25,7 +25,7 @@ function renderUniversity(item: ExperienceItem): string {
 
 function renderCertification(item: ExperienceItem, index: number): string {
   return `
-  <article class="card flex flex-col overflow-hidden" data-reveal style="--delay:${index * 0.08}s">
+  <article class="card flex flex-col overflow-hidden" data-reveal="paper" style="--delay:${index * 0.08}s">
     ${
       item.certificateImage
         ? `<button type="button" class="group relative block border-b-2 border-ink bg-paper-raised" data-cert-open="${index}" aria-label="Ver certificado: ${esc(item.role)}">

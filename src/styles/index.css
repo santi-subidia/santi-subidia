@@ -34,6 +34,45 @@
   color-scheme: dark;
 }
 
+/*
+ * Tono del "papel" de fondo: cambia según la sección que se está leyendo (ver initTone en main.ts).
+ * Registrado como <color> para que la transición interpole.
+ */
+@property --tone {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgb(251 248 241);
+}
+
+:root {
+  --tone: rgb(var(--paper));
+}
+
+:root[data-tone='trabajo'] {
+  --tone: rgb(249 240 222);
+}
+:root[data-tone='stack'] {
+  --tone: rgb(244 240 230);
+}
+:root[data-tone='formacion'] {
+  --tone: rgb(241 243 234);
+}
+:root[data-tone='contacto'] {
+  --tone: rgb(252 238 214);
+}
+.dark[data-tone='trabajo'] {
+  --tone: rgb(27 31 52);
+}
+.dark[data-tone='stack'] {
+  --tone: rgb(20 31 50);
+}
+.dark[data-tone='formacion'] {
+  --tone: rgb(22 33 46);
+}
+.dark[data-tone='contacto'] {
+  --tone: rgb(32 30 46);
+}
+
 /* La tarjeta de contacto es siempre amarilla con tinta azul, en ambos temas. */
 .contact-card {
   --ink: 29 43 79;
@@ -45,7 +84,8 @@
 
 @layer base {
   html {
-    @apply bg-paper text-ink;
+    @apply text-ink;
+    background-color: var(--tone);
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
@@ -53,6 +93,11 @@
 
   body {
     @apply font-sans antialiased;
+  }
+
+  /* Las tarjetas entran inclinadas: que no generen scroll horizontal mientras caen. */
+  main {
+    overflow-x: clip;
   }
 
   ::selection {
@@ -125,12 +170,18 @@
     @apply font-display text-[clamp(2.25rem,5vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.01em];
   }
 
-  /* Resaltador amarillo que se "pinta" detrás del texto al aparecer. */
+  /* Resaltador amarillo, como un marcador: una pasada ancha y otra más fina encima, corrida. */
   .hl {
-    background-image: linear-gradient(rgb(var(--sun)), rgb(var(--sun)));
+    background-image:
+      linear-gradient(rgb(var(--sun)), rgb(var(--sun))),
+      linear-gradient(rgb(var(--sun) / 0.6), rgb(var(--sun) / 0.6));
     background-repeat: no-repeat;
-    background-position: 0 88%;
-    background-size: 100% 0.38em;
+    background-position:
+      0 88%,
+      0.25em 58%;
+    background-size:
+      100% 0.38em,
+      92% 0.2em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
     padding: 0 0.08em;
@@ -138,7 +189,9 @@
 
   /* En oscuro el texto es claro: el resaltador va más translúcido para no comerse el contraste. */
   .dark .hl {
-    background-image: linear-gradient(rgb(var(--sun) / 0.38), rgb(var(--sun) / 0.38));
+    background-image:
+      linear-gradient(rgb(var(--sun) / 0.38), rgb(var(--sun) / 0.38)),
+      linear-gradient(rgb(var(--sun) / 0.22), rgb(var(--sun) / 0.22));
   }
 
   /* Fondo de puntos para ilustraciones. */
@@ -195,15 +248,20 @@
     transform: none;
   }
 
-  /* El resaltador se pinta de izquierda a derecha. */
+  /* El resaltador se pinta de izquierda a derecha: primero la pasada ancha, después la fina. */
   .js .hl {
-    background-size: 0% 0.38em;
-    transition: background-size 0.9s cubic-bezier(0.6, 0, 0.2, 1) 0.35s;
+    background-size:
+      0% 0.38em,
+      0% 0.2em;
+    transition: background-size 0.8s cubic-bezier(0.6, 0, 0.2, 1) 0.35s;
   }
 
   .js .is-visible .hl,
   .js .hl.is-visible {
-    background-size: 100% 0.38em;
+    background-size:
+      100% 0.38em,
+      92% 0.2em;
+    animation: marker-second-pass 1.5s cubic-bezier(0.6, 0, 0.2, 1) 0.35s both;
   }
 
   /* Las ilustraciones se dibujan: el trazo avanza y el relleno se desplaza a su lugar. */
@@ -228,6 +286,101 @@
   .js [data-reveal].is-visible .illo .offset {
     opacity: 1;
     transform: none;
+  }
+
+  /* Tarjetas que caen como hojas sobre una mesa y se acomodan. */
+  .js [data-reveal='paper'] {
+    --tilt: -4deg;
+    transform: translateY(-34px) rotate(var(--tilt));
+    transform-origin: 50% 0;
+    box-shadow: 14px 18px 0 rgb(var(--ink) / 0.3);
+    transition:
+      opacity 0.5s ease,
+      transform 0.9s cubic-bezier(0.3, 1.45, 0.5, 1),
+      box-shadow 0.9s cubic-bezier(0.3, 1.2, 0.5, 1);
+    transition-delay: var(--delay, 0s);
+  }
+
+  .js [data-reveal='paper']:nth-child(even) {
+    --tilt: 3.5deg;
+  }
+
+  .js [data-reveal='paper'].is-visible {
+    transform: none;
+    box-shadow: 6px 6px 0 rgb(var(--ink));
+  }
+
+  /* Separadores: la línea se traza a medida que se hace scroll (--draw lo pone main.ts). */
+  .js .divider .line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--draw, 0));
+  }
+
+  .js .divider .offset {
+    opacity: 0;
+    transform: scale(0.6);
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      opacity 0.4s ease,
+      transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  .js .divider.is-drawn .offset {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Proyectos grandes: el ícono se redibuja cada vez que el proyecto pasa a ser el que se lee. */
+  .js .featured-project:not(.is-current) .illo .line {
+    stroke-dashoffset: 1;
+    transition-duration: 0.5s;
+    transition-delay: 0s;
+  }
+
+  .js .featured-project:not(.is-current) .illo .offset {
+    opacity: 0;
+    transform: translate(-6px, -6px);
+    transition-delay: 0s;
+  }
+
+  .project-progress {
+    transition: transform 0.1s linear;
+  }
+
+  /* El fondo cambia de tono suavemente. */
+  html {
+    transition: --tone 0.9s ease;
+  }
+
+  /* El acompañante entra desde abajo y el objeto nuevo aparece con un saltito. */
+  .companion {
+    transition:
+      transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1),
+      opacity 0.3s ease,
+      visibility 0.3s;
+  }
+
+  .companion .prop {
+    transition:
+      opacity 0.25s ease,
+      transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+
+  .companion .prop:not(.is-active) {
+    transform: translateY(30px) scale(0.6);
+  }
+
+  .companion-bubble {
+    transition:
+      opacity 0.3s ease,
+      transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  .companion:hover .figure {
+    animation: hop 0.5s ease;
   }
 
   /* Personaje */
@@ -265,6 +418,34 @@
   }
 }
 
+@keyframes marker-second-pass {
+  from {
+    background-size:
+      0% 0.38em,
+      0% 0.2em;
+  }
+  55% {
+    background-size:
+      100% 0.38em,
+      0% 0.2em;
+  }
+  to {
+    background-size:
+      100% 0.38em,
+      92% 0.2em;
+  }
+}
+
+@keyframes hop {
+  0%,
+  100% {
+    transform: none;
+  }
+  40% {
+    transform: translateY(-14px);
+  }
+}
+
 @keyframes blink {
   0%,
   92%,
@@ -286,6 +467,49 @@
   }
 }
 
+
+/* El header translúcido sigue el tono del fondo. */
+#site-header {
+  background-color: color-mix(in srgb, var(--tone) 90%, transparent);
+}
+
+/* ---------- Acompañante y barra de progreso (estado base, con o sin movimiento) ---------- */
+
+.project-progress {
+  @apply absolute bottom-4 left-5 right-5 h-2 rounded-full border-2 border-ink bg-coral;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, 0));
+}
+
+.companion {
+  @apply fixed bottom-3 right-3 z-30 hidden w-32 xl:block;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(40px);
+}
+
+.companion.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.companion .prop:not(.is-active) {
+  opacity: 0;
+}
+
+.companion-bubble {
+  @apply pointer-events-none absolute bottom-full right-2 mb-1 whitespace-nowrap rounded-xl border-2 border-ink bg-paper px-3 py-1 text-sm font-semibold;
+  box-shadow: 3px 3px 0 rgb(var(--ink));
+  opacity: 0;
+  transform: translateY(6px) scale(0.9);
+  transform-origin: 85% 100%;
+}
+
+.companion-bubble.is-shown {
+  opacity: 1;
+  transform: none;
+}
 
 /* ---------- Varios ---------- */
 

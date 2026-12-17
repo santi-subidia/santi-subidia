@@ -44,10 +44,11 @@ function details(label: string, body: string): string {
 function renderFeatured(project: Project, index: number, total: number): string {
   const flip = index % 2 === 1;
   return `
-  <article class="grid items-start gap-x-12 gap-y-8 py-12 md:grid-cols-12 md:py-16" aria-labelledby="project-${project.id}" data-reveal>
+  <article class="featured-project grid items-start gap-x-12 gap-y-8 py-12 md:grid-cols-12 md:py-16" aria-labelledby="project-${project.id}" data-reveal>
     <div class="card dots relative grid aspect-[4/3] place-items-center p-8 md:sticky md:top-28 md:col-span-5 ${flip ? 'md:order-last' : ''}">
       <span class="absolute left-4 top-4 rounded-lg border-2 border-ink bg-paper px-2 py-0.5 font-mono text-sm font-medium">${pad(index + 1)}/${pad(total)}</span>
       ${projectIcon(project.id)}
+      <span class="project-progress" aria-hidden="true"></span>
     </div>
 
     <div class="md:col-span-7">
@@ -64,7 +65,7 @@ function renderFeatured(project: Project, index: number, total: number): string 
 
 function renderCard(project: Project, index: number, total: number): string {
   return `
-  <article class="card flex flex-col p-6" aria-labelledby="project-${project.id}" data-reveal style="--delay:${(index % 2) * 0.08}s">
+  <article class="card flex flex-col p-6" aria-labelledby="project-${project.id}" data-reveal="paper" style="--delay:${(index % 2) * 0.08}s">
     <div class="flex items-start justify-between gap-4">
       <div class="w-28">${projectIcon(project.id)}</div>
       <span class="font-mono text-sm text-ink-faint">${pad(index + 1)}/${pad(total)}</span>
@@ -81,7 +82,7 @@ function renderCard(project: Project, index: number, total: number): string {
 function renderInProgress(project: WorkInProgress, index: number): string {
   const badge = project.status === 'Próximamente' ? 'border-dashed bg-paper text-ink' : 'bg-sun text-navy';
   return `
-  <article class="card flex flex-col p-6" aria-labelledby="project-${project.id}" data-reveal style="--delay:${(index % 2) * 0.08}s">
+  <article class="card flex flex-col p-6" aria-labelledby="project-${project.id}" data-reveal="paper" style="--delay:${(index % 2) * 0.08}s">
     <div class="flex items-start justify-between gap-4">
       <div class="w-24">${projectIcon(project.id)}</div>
       <span class="rounded-lg border-2 border-ink px-2 py-0.5 font-mono text-xs font-semibold uppercase tracking-wide ${badge}">${esc(project.status)}</span>
