@@ -156,6 +156,7 @@ public Factura GenerarFactura(Cliente cliente, List<DetalleVenta> items, decimal
       metrics: ["Android Nativo (Java)", "WebSockets con SignalR", "Ecosistema Móvil"],
       technologies: ["C#", ".NET", "Android (Java)", "SignalR", "WebSockets", "Docker"],
       githubUrl: "https://github.com/santi-subidia/app-gastronomia",
+      video: "app-gastronomia",
       featured: true,
       specimenType: "systems",
       demoSnippet: `// Controller de Pedidos en C# ASP.NET Core
