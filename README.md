@@ -79,5 +79,5 @@
 </div>
 
 <div align="center">
-  <i>Portfolio diseñado con GSAP y Lenis | "Show, Don't Just Tell"</i>
+  <i>Portfolio hecho a mano con TypeScript, Vite y Tailwind CSS | "Show, Don't Just Tell"</i>
 </div>

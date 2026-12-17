@@ -1,16 +1,16 @@
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { character } from './illustrations';
+import { CV_PATH } from './cv';
 import { esc, external, icons } from './util';
 
 export function renderHero(): string {
-  const { developer, projects, experience } = PORTFOLIO_DATA;
+  const { developer, projects, inProgress, experience } = PORTFOLIO_DATA;
   const university = experience.find((e) => e.type === 'university');
-  const clientProjects = projects.filter((p) => p.context === 'Cliente').length;
 
   const facts = [
     ['Base', developer.location],
     ['Foco', 'Backend .NET · Android · Web'],
-    ['Proyectos', `${projects.length} publicados${clientProjects ? `, ${clientProjects} para clientes` : ''}`],
+    ['Proyectos', `${projects.length} terminados${inProgress.length ? `, ${inProgress.length} en curso` : ''}`],
     ['Formación', university ? `${university.company.replace(/.*\((.*)\)/, '$1')}, último año` : ''],
   ].filter(([, value]) => value);
 
@@ -38,7 +38,8 @@ export function renderHero(): string {
 
         <div class="mt-8 flex flex-wrap items-center gap-4" data-reveal style="--delay:.24s">
           <a href="#trabajo" class="btn-sun">Ver proyectos ${icons.arrowDown}</a>
-          <a href="${esc(developer.socials.github)}" ${external} class="btn-paper">GitHub ${icons.arrowUpRight}</a>
+          <a href="${CV_PATH}" download="CV-Santiago-Subidia.pdf" class="btn-paper">Descargar CV ${icons.download}</a>
+          <a href="${esc(developer.socials.github)}" ${external} class="link ml-1 inline-flex items-center gap-1 font-semibold">GitHub ${icons.arrowUpRight}</a>
           <a href="${esc(developer.socials.linkedin)}" ${external} class="link ml-1 inline-flex items-center gap-1 font-semibold">LinkedIn ${icons.arrowUpRight}</a>
         </div>
       </div>

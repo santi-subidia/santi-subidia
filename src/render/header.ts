@@ -1,5 +1,6 @@
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { logo } from './illustrations';
+import { CV_PATH } from './cv';
 import { esc, icons } from './util';
 
 const NAV = [
@@ -25,6 +26,7 @@ export function renderHeader(): string {
           <span class="dark:hidden">${icons.moon}</span>
           <span class="hidden dark:inline">${icons.sun}</span>
         </button>
+        <a href="${CV_PATH}" download="CV-Santiago-Subidia.pdf" class="btn-paper btn-sm hidden sm:inline-flex" aria-label="Descargar CV en PDF">CV ${icons.download}</a>
         <a href="#contacto" class="btn-sun btn-sm">Escribime</a>
       </nav>
     </div>

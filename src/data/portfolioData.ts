@@ -67,7 +67,6 @@ export const PORTFOLIO_DATA = {
     status: {
       text: "Disponible para oportunidades laborales & proyectos",
       available: true,
-      updatedAt: "Agosto 2026",
     },
     socials: {
       github: "https://github.com/santi-subidia",
@@ -75,12 +74,6 @@ export const PORTFOLIO_DATA = {
       email: "santiagosubidiadev@gmail.com",
       ulp: "https://www.ulp.edu.ar/",
     },
-    stats: [
-      { label: "Proyectos Destacados", value: "7+" },
-      { label: "Universidad de La Punta", value: "Último Año" },
-      { label: "Certificaciones", value: ".NET & IA (Udemy)" },
-      { label: "Core Stacks", value: ".NET • Android • TS" },
-    ],
   },
 
   projects: [
@@ -300,11 +293,11 @@ export function createWhatsAppInquiryLink(productName: string, phone = "54266417
     { name: "Java", category: "Mobile Android", role: "Lenguaje Android & POO" },
 
     { name: "TypeScript", category: "Frontend & Web", role: "Tipado Estático para JS" },
-    { name: "GSAP & ScrollTrigger", category: "Frontend & Web", role: "Animaciones & Motion" },
-    { name: "Lenis", category: "Frontend & Web", role: "Smooth Scroll Engine" },
     { name: "React", category: "Frontend & Web", role: "Librería UI Reactiva" },
     { name: "Next.js", category: "Frontend & Web", role: "Framework React & SSR" },
     { name: "Tailwind CSS", category: "Frontend & Web", role: "Diseño & Estilos Modernos" },
+    { name: "Three.js", category: "Frontend & Web", role: "Gráficos 3D en el navegador" },
+    { name: "Vite", category: "Frontend & Web", role: "Build & Servidor de desarrollo" },
 
     { name: "PostgreSQL", category: "Bases de Datos & Herramientas", role: "Base de Datos Relacional" },
     { name: "MySQL", category: "Bases de Datos & Herramientas", role: "Base de Datos Relacional" },
