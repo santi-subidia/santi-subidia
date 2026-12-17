@@ -125,6 +125,7 @@ public async Task<Turno> ReservarTurnoAsync(TurnoRequest request) {
       metrics: ["100% Offline e Instalable", "Backend .NET + React + Electron", "Actualizaciones automáticas"],
       technologies: [".NET", "React", "Electron", "SQLite", "Certificados SSL", "Auto-Updater"],
       githubUrl: "https://github.com/santi-subidia/sistema-facturacion-releases",
+      video: "sistema-facturacion",
       featured: true,
       specimenType: "systems",
       demoSnippet: `// Cálculo de totales y emisión de factura
